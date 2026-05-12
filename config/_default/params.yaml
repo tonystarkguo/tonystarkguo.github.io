@@ -1,0 +1,69 @@
+hugoblox:
+  schema: "2.0"
+
+  identity:
+    name: "Tony"
+    organization: ""
+    type: person
+    tagline: "Always Creative."
+    description: "Tony's personal blog about web development and technology."
+
+  theme:
+    mode: system
+    pack: "default"
+    colors:
+      primary: "indigo"
+
+  typography:
+    pack: "humanist"
+
+  layout:
+    radius: "md"
+    spacing: "comfortable"
+    avatar_shape: circle
+
+  header:
+    enable: true
+    style: navbar
+    sticky: true
+    align: center
+    search: true
+    theme_toggle: true
+    theme_picker: false
+    language_switcher: false
+
+  footer:
+    style: minimal
+    language_switcher: false
+
+  copyright:
+    notice: "© {year} {name}. All rights reserved."
+    license:
+      type: cc
+      allow_derivatives: false
+      share_alike: true
+      allow_commercial: false
+
+  content:
+    math:
+      enable: false
+    toc:
+      enable: true
+    reading_time:
+      enable: true
+    citations:
+      style: apa
+
+  search:
+    enable: true
+
+  comments:
+    enable: false
+
+  locale:
+    date_format: "Jan 2, 2006"
+    time_format: "3:04 PM"
+    address_format: zh-cn
+
+  debug:
+    enable: false

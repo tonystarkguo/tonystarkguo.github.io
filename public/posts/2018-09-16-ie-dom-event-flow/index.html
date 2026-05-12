@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+    <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>ie和dom事件流的区别 - Tony Blog</title><meta name="Description" content="Always Creative."><meta property="og:url" content="http://localhost:1313/posts/2018-09-16-ie-dom-event-flow/">
+  <meta property="og:site_name" content="Tony Blog">
+  <meta property="og:title" content="ie和dom事件流的区别">
+  <meta property="og:description" content="ie和dom事件流的区别 1.事件流的区别 IE采用冒泡型事件，Netscape使用捕获型事件，DOM使用先捕获后冒泡型事件。
+示例：
+&lt;body&gt; &lt;div&gt; &lt;button id=&#34;bt&#34;&gt;点击这里&lt;/button&gt; &lt;/div&gt; &lt;/body&gt; 冒泡型事件模型： button→div→body (IE事件流)
+捕获型事件模型： body→div→button (Netscape事件流)
+DOM事件模型： body→div→button→button→div→body (先捕获后冒泡)
+2.事件侦听函数的区别 IE使用:
+[Object].attachEvent(&#34;name_of_event_handler&#34;, fnHandler); //绑定函数 [Object].detachEvent(&#34;name_of_event_handler&#34;, fnHandler); //移除绑定 DOM使用：
+[Object].addEventListener(&#34;name_of_event&#34;, fnHandler, bCapture); //绑定函数 [Object].removeEventListener(&#34;name_of_event&#34;, fnHandler, bCapture); //移除绑定 bCapture参数用于设置事件绑定的阶段，true为捕获阶段，false为冒泡阶段。
+阻止冒泡
+ev.stopPropagation(); 阻止默认事件">
+  <meta property="og:locale" content="zh_cn">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2018-09-16T07:24:46+00:00">
+    <meta property="article:modified_time" content="2018-09-16T07:24:46+00:00">
+    <meta property="article:tag" content="Js">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ie和dom事件流的区别">
+  <meta name="twitter:description" content="ie和dom事件流的区别 1.事件流的区别 IE采用冒泡型事件，Netscape使用捕获型事件，DOM使用先捕获后冒泡型事件。
+示例：
+&lt;body&gt; &lt;div&gt; &lt;button id=&#34;bt&#34;&gt;点击这里&lt;/button&gt; &lt;/div&gt; &lt;/body&gt; 冒泡型事件模型： button→div→body (IE事件流)
+捕获型事件模型： body→div→button (Netscape事件流)
+DOM事件模型： body→div→button→button→div→body (先捕获后冒泡)
+2.事件侦听函数的区别 IE使用:
+[Object].attachEvent(&#34;name_of_event_handler&#34;, fnHandler); //绑定函数 [Object].detachEvent(&#34;name_of_event_handler&#34;, fnHandler); //移除绑定 DOM使用：
+[Object].addEventListener(&#34;name_of_event&#34;, fnHandler, bCapture); //绑定函数 [Object].removeEventListener(&#34;name_of_event&#34;, fnHandler, bCapture); //移除绑定 bCapture参数用于设置事件绑定的阶段，true为捕获阶段，false为冒泡阶段。
+阻止冒泡
+ev.stopPropagation(); 阻止默认事件">
+      <meta name="twitter:site" content="@https://twitter.com/tonystarkguo">
+<meta name="application-name" content="My cool site">
+<meta name="apple-mobile-web-app-title" content="My cool site">
+<meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://localhost:1313/posts/2018-09-16-ie-dom-event-flow/" /><link rel="prev" href="http://localhost:1313/posts/2018-09-16-event-binding/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="/lib/fontawesome-free/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/fontawesome-free/css/all.min.css"></noscript><link rel="preload" href="/lib/animate/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/animate/animate.min.css"></noscript><script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "ie和dom事件流的区别",
+        "inLanguage": "zh-cn",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "http:\/\/localhost:1313\/posts\/2018-09-16-ie-dom-event-flow\/"
+        },"genre": "posts","keywords": "js","wordcount":  41 ,
+        "url": "http:\/\/localhost:1313\/posts\/2018-09-16-ie-dom-event-flow\/","datePublished": "2018-09-16T07:24:46+00:00","dateModified": "2018-09-16T07:24:46+00:00","publisher": {
+            "@type": "Organization",
+            "name": ""},"author": {
+                "@type": "Person",
+                "name": "Tony"
+            },"description": ""
+    }
+    </script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script>
+          const query = window.matchMedia('(prefers-color-scheme: dark)');
+          function applyTheme() {
+            let theme = window.localStorage?.getItem('theme') || 'auto';
+            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
+            document.body.setAttribute('theme', isDark? 'dark' : 'light');
+            document.body.setAttribute('cfg-theme', theme);
+          }
+
+          applyTheme();
+          query.addEventListener('change', applyTheme);
+        </script>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="Tony Blog">My cool site</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/"> Home </a><a class="menu-item" href="/posts/"> Archives </a><a class="menu-item" href="/about/"> About </a><span class="menu-item delimiter"></span><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                    <i class="fas fa-adjust" aria-hidden="true"></i>
+                </a></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="Tony Blog">My cool site</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><a class="menu-item" href="/" title="">Home</a><a class="menu-item" href="/posts/" title="">Archives</a><a class="menu-item" href="/about/" title="">About</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                <i class="fas fa-adjust" aria-hidden="true"></i>
+            </a></div>
+    </div>
+</header><main class="main">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">ie和dom事件流的区别</h1><div class="post-meta">
+            <div class="post-meta-line"><span class="post-author"><a href="https://github.com/tonystarkguo" title="Author" target="_blank" rel="noopener noreffer author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>Tony</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2018-09-16">2018-09-16</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 41 字&nbsp;
+                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 1 分钟&nbsp;</div>
+        </div><div class="details toc" id="toc-static"  data-kept="">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#1事件流的区别">1.事件流的区别</a></li>
+    <li><a href="#2事件侦听函数的区别">2.事件侦听函数的区别</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><h1 id="ie和dom事件流的区别">ie和dom事件流的区别</h1>
+<h2 id="1事件流的区别">1.事件流的区别</h2>
+<p>IE采用冒泡型事件，Netscape使用捕获型事件，DOM使用先捕获后冒泡型事件。</p>
+<p>示例：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-html">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">&#34;bt&#34;</span><span class="p">&gt;</span>点击这里<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span></span></span></code></pre></div></div>
+<p><strong>冒泡型事件模型</strong>： button→div→body (IE事件流)</p>
+<p><strong>捕获型事件模型</strong>： body→div→button (Netscape事件流)</p>
+<p><strong>DOM事件模型</strong>： body→div→button→button→div→body (先捕获后冒泡)</p>
+<h2 id="2事件侦听函数的区别">2.事件侦听函数的区别</h2>
+<p>IE使用:</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-javascript">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="p">[</span><span class="nb">Object</span><span class="p">].</span><span class="nx">attachEvent</span><span class="p">(</span><span class="s2">&#34;name_of_event_handler&#34;</span><span class="p">,</span> <span class="nx">fnHandler</span><span class="p">);</span> <span class="c1">//绑定函数
+</span></span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nb">Object</span><span class="p">].</span><span class="nx">detachEvent</span><span class="p">(</span><span class="s2">&#34;name_of_event_handler&#34;</span><span class="p">,</span> <span class="nx">fnHandler</span><span class="p">);</span> <span class="c1">//移除绑定
+</span></span></span></code></pre></div></div>
+<p>DOM使用：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-javascript">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="p">[</span><span class="nb">Object</span><span class="p">].</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">&#34;name_of_event&#34;</span><span class="p">,</span> <span class="nx">fnHandler</span><span class="p">,</span> <span class="nx">bCapture</span><span class="p">);</span> <span class="c1">//绑定函数
+</span></span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nb">Object</span><span class="p">].</span><span class="nx">removeEventListener</span><span class="p">(</span><span class="s2">&#34;name_of_event&#34;</span><span class="p">,</span> <span class="nx">fnHandler</span><span class="p">,</span> <span class="nx">bCapture</span><span class="p">);</span> <span class="c1">//移除绑定
+</span></span></span></code></pre></div></div>
+<p>bCapture参数用于设置事件绑定的阶段，true为捕获阶段，false为冒泡阶段。</p>
+<p><strong>阻止冒泡</strong></p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-javascript">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="nx">ev</span><span class="p">.</span><span class="nx">stopPropagation</span><span class="p">();</span></span></span></code></pre></div></div>
+<p><strong>阻止默认事件</strong></p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-javascript">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="nx">event</span><span class="p">.</span><span class="nx">cancelBubble</span></span></span></code></pre></div></div>
+</div><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2018-09-16</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span><a href="javascript:void(0);" title="分享到 X" data-sharer="x" data-url="http://localhost:1313/posts/2018-09-16-ie-dom-event-flow/" data-title="ie和dom事件流的区别" data-via="https://twitter.com/tonystarkguo" data-hashtags="js"><i class="fab fa-x-twitter" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Threads" data-sharer="threads" data-url="http://localhost:1313/posts/2018-09-16-ie-dom-event-flow/" data-title="ie和dom事件流的区别"><i class="fab fa-threads" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Facebook" data-sharer="facebook" data-url="http://localhost:1313/posts/2018-09-16-ie-dom-event-flow/" data-hashtag="js"><i class="fab fa-facebook-square" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Hacker News" data-sharer="hackernews" data-url="http://localhost:1313/posts/2018-09-16-ie-dom-event-flow/" data-title="ie和dom事件流的区别"><i class="fab fa-hacker-news" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Line" data-sharer="line" data-url="http://localhost:1313/posts/2018-09-16-ie-dom-event-flow/" data-title="ie和dom事件流的区别"><i data-svg-src="/lib/simple-icons/icons/line.min.svg" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 微博" data-sharer="weibo" data-url="http://localhost:1313/posts/2018-09-16-ie-dom-event-flow/" data-title="ie和dom事件流的区别" data-ralateuid="http://weibo.com/tonystarkguo"><i class="fab fa-weibo" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Diaspora" data-sharer="diaspora" data-url="http://localhost:1313/posts/2018-09-16-ie-dom-event-flow/" data-title="ie和dom事件流的区别" data-description=""><i class="fab fa-diaspora" aria-hidden="true"></i></a><a href="https://t.me/share/url?url=http%3a%2f%2flocalhost%3a1313%2fposts%2f2018-09-16-ie-dom-event-flow%2f&amp;text=ie%e5%92%8cdom%e4%ba%8b%e4%bb%b6%e6%b5%81%e7%9a%84%e5%8c%ba%e5%88%ab" target="_blank" title="分享到 Telegram"><i class="fab fa-telegram" aria-hidden="true"></i></a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"><i class="fas fa-tags" aria-hidden="true"></i>&nbsp;<a href="/tags/js/">Js</a></section>
+        <section>
+            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/posts/2018-09-16-event-binding/" class="prev" rel="prev" title="事件绑定和普通事件有什么区别"><i class="fas fa-angle-left" aria-hidden="true"></i>事件绑定和普通事件有什么区别</a></div>
+</div>
+</article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.161.1">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 1.0.0"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright" aria-hidden="true"></i><span itemprop="copyrightYear">2018 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="https://github.com/tonystarkguo" target="_blank">Tony</a></span>&nbsp;|&nbsp;<span class="license">CC BY-NC-SA 4.0</span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment" aria-hidden="true"></i>
+            </a>
+        </div><script src="/lib/lazysizes/lazysizes.min.js"></script><script src="/lib/clipboard/clipboard.min.js"></script><script src="/lib/sharer/sharer.min.js"></script><script>window.config={"comment":{}};</script><script src="/js/theme.js"></script></body>
+</html>

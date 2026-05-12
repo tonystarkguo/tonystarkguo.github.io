@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>H5 | Tony Blog</title><link>http://localhost:1313/tags/h5/</link><atom:link href="http://localhost:1313/tags/h5/index.xml" rel="self" type="application/rss+xml"/><description>H5</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>zh-cn</language><lastBuildDate>Mon, 16 Sep 2024 04:41:59 +0000</lastBuildDate><image><url>http://localhost:1313/media/icon_hu_da05098ef60dc2e7.png</url><title>H5</title><link>http://localhost:1313/tags/h5/</link></image><item><title>iframe的优缺点</title><link>http://localhost:1313/posts/2024-09-16-iframe/</link><pubDate>Mon, 16 Sep 2024 04:41:59 +0000</pubDate><guid>http://localhost:1313/posts/2024-09-16-iframe/</guid><description>&lt;p&gt;iframe会阻塞主页面的Onload事件；
+iframe和主页面共享连接池，而浏览器对相同域的连接有限制，所以会影响页面的并行加载。&lt;/p&gt;
+&lt;p&gt;使用iframe之前需要考虑这两个缺点。如果需要使用iframe，最好是通过javascript动态给iframe添加src属性值，这样可以绕开以上两个问题。&lt;/p&gt;</description></item><item><title>Doctype的作用，严格模式与混杂模式如何区分</title><link>http://localhost:1313/posts/2024-09-16-doctype/</link><pubDate>Sun, 15 Sep 2024 16:00:00 +0000</pubDate><guid>http://localhost:1313/posts/2024-09-16-doctype/</guid><description>&lt;p&gt;&lt;code&gt;&amp;lt;!DOCTYPE&amp;gt;&lt;/code&gt; 声明位于文档中的最前面，处于 &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt; 标签之前，告诉浏览器的解析器用什么文档类型、规范解析这个文档。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;严格模式&lt;/strong&gt;：排版和JS运作模式以浏览器的最高标准运行&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;混杂模式&lt;/strong&gt;：页面以宽松的向后兼容的方式显示，模拟老式浏览器的行为以防站点无法工作&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;code&gt;doctype&lt;/code&gt; 不存在或格式不正确会导致文档以混杂模式呈现。&lt;/p&gt;
+&lt;h2 id="html5-中的-doctype"&gt;HTML5 中的 Doctype&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-html" data-lang="html"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cp"&gt;&amp;lt;!DOCTYPE html&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description></item><item><title>Hello World</title><link>http://localhost:1313/posts/2024-08-28-hello-world/</link><pubDate>Wed, 28 Aug 2024 13:03:55 +0000</pubDate><guid>http://localhost:1313/posts/2024-08-28-hello-world/</guid><description>&lt;p&gt;Welcome to my blog! This is my very first post.&lt;/p&gt;
+&lt;h2 id="quick-start"&gt;Quick Start&lt;/h2&gt;
+&lt;h3 id="create-a-new-post"&gt;Create a new post&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;$ hugo new posts/your-post-title.md
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="run-server"&gt;Run server&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;$ hugo server
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="generate-static-files"&gt;Generate static files&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;$ hugo
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="deploy-to-github-pages"&gt;Deploy to GitHub Pages&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;$ hugo deploy
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Thanks for visiting!&lt;/p&gt;</description></item></channel></rss>

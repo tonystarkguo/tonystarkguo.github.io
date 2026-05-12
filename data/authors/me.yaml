@@ -1,0 +1,25 @@
+schema: hugoblox/author/v1
+slug: me
+is_owner: true
+name:
+  display: Tony
+  given: Tony
+  family: Stark
+  pronunciation: Tony
+  pronouns: he/him
+avatar: media/authors/me.svg
+status:
+  icon: "💻"
+role: Web Developer
+bio: Welcome to my personal blog about web development and technology.
+affiliations: []
+links:
+  - icon: brands/github
+    url: https://github.com/tonystarkguo
+    label: GitHub
+  - icon: brands/x
+    url: https://twitter.com/tonystarkguo
+    label: Twitter
+  - icon: rss
+    url: ./posts/index.xml
+    label: Subscribe to my blog via RSS feed
