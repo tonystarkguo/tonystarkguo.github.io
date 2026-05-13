@@ -1,0 +1,26 @@
+# Hugo generated files
+public/
+resources/
+
+# Hugo Blox
+.hugoblox/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node modules (if using npm/pnpm)
+node_modules/
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.local
