@@ -1,0 +1,122 @@
+---
+---
+
+<div class="search-overlay" id="search-overlay" hidden>
+  <div class="search-panel">
+    <div class="search-header">
+      <span class="search-icon-svg" aria-hidden="true"></span>
+      <input
+        type="text"
+        id="search-input"
+        class="search-input"
+        placeholder="搜索文章..."
+        autocomplete="off"
+      />
+      <button class="search-close" id="search-close" aria-label="关闭搜索">✕</button>
+    </div>
+    <div class="search-body">
+      <div id="search-results" class="search-results"></div>
+      <div id="search-empty" class="search-empty" hidden>
+        没有找到匹配的文章
+      </div>
+    </div>
+    <div class="search-footer">
+      <span>按 <kbd>ESC</kbd> 关闭</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import Fuse from 'fuse.js';
+
+  const overlay = document.getElementById('search-overlay');
+  const input = document.getElementById('search-input');
+  const results = document.getElementById('search-results');
+  const empty = document.getElementById('search-empty');
+  const closeBtn = document.getElementById('search-close');
+
+  let fuse: Fuse<any> | null = null;
+
+  async function loadIndex() {
+    if (fuse) return;
+    try {
+      const res = await fetch('/api/search.json');
+      const data = await res.json();
+      fuse = new Fuse(data, {
+        keys: [
+          { name: 'title', weight: 0.5 },
+          { name: 'description', weight: 0.3 },
+          { name: 'tags', weight: 0.2 },
+        ],
+        threshold: 0.3,
+        ignoreLocation: true,
+      });
+    } catch (e) {
+      console.error('Failed to load search index:', e);
+    }
+  }
+
+  function openSearch() {
+    overlay!.hidden = false;
+    document.body.style.overflow = 'hidden';
+    loadIndex();
+    setTimeout(() => input!.focus(), 50);
+  }
+
+  function closeSearch() {
+    overlay!.hidden = true;
+    document.body.style.overflow = '';
+    input!.value = '';
+    results!.innerHTML = '';
+    empty!.hidden = true;
+  }
+
+  function doSearch(query: string) {
+    if (!fuse) return;
+    results!.innerHTML = '';
+    if (!query.trim()) {
+      empty!.hidden = true;
+      return;
+    }
+    const hits = fuse.search(query).slice(0, 10);
+    if (hits.length === 0) {
+      empty!.hidden = false;
+      return;
+    }
+    empty!.hidden = true;
+    hits.forEach(({ item }) => {
+      const el = document.createElement('a');
+      el.href = `/blog/${item.slug}/`;
+      el.className = 'search-result-item';
+      el.innerHTML = `
+        <h3>${highlight(item.title, query)}</h3>
+        <p class="search-meta">${item.category} · ${item.pubDate}</p>
+        <p class="search-desc">${item.description}</p>
+      `;
+      results!.appendChild(el);
+    });
+  }
+
+  function highlight(text: string, query: string): string {
+    if (!query) return text;
+    const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    return text.replace(regex, '<mark>$1</mark>');
+  }
+
+  input!.addEventListener('input', (e) => {
+    doSearch((e.target as HTMLInputElement).value);
+  });
+
+  closeBtn!.addEventListener('click', closeSearch);
+
+  overlay!.addEventListener('click', (e) => {
+    if (e.target === overlay) closeSearch();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !overlay!.hidden) closeSearch();
+  });
+
+  // Expose openSearch globally for header button
+  (window as any).openSearch = openSearch;
+</script>

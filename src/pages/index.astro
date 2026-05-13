@@ -1,0 +1,46 @@
+---
+import BlogPostLayout from '@layouts/BlogPostLayout.astro';
+import PostCard from '@components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .filter(post => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const allTags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
+---
+
+<BlogPostLayout title="Tony Blog — 前端技术分享" description="Tony 的技术博客，分享前端开发经验、JavaScript、CSS、浏览器原理等技术内容">
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Tony Blog</h1>
+      <p>记录前端开发中的技术思考与实践</p>
+      <p class="subtitle">每一个不曾起舞的日子都是对生命的辜负。</p>
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2 class="section-title">最新文章</h2>
+    <div class="post-list">
+      {posts.slice(0, 10).map(post => (
+        <PostCard post={post} />
+      ))}
+    </div>
+  </section>
+
+  {allTags.length > 0 && (
+    <section class="container section">
+      <h2 class="section-title">标签</h2>
+      <div class="tag-list">
+        {allTags.map(tag => {
+          const count = posts.filter(p => p.data.tags.includes(tag)).length;
+          return (
+            <a href={`/tags/${encodeURIComponent(tag)}/`} class="tag">
+              {tag} <span>({count})</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+</BlogPostLayout>

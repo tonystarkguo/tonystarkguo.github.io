@@ -1,0 +1,17 @@
+node_modules/
+.pnp/
+.pnp.js
+dist/
+.astro/
+.claude/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*.log
+npm-debug.log*
+.env
+.env.*
+.cache/

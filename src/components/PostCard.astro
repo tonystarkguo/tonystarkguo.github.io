@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { id, data } = post;
+const pubDate = data.pubDate.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<article class="post-card">
+  <h2><a href={`/blog/${id}/`}>{data.title}</a></h2>
+  <div class="post-meta">
+    <time datetime={data.pubDate.toISOString()}>{pubDate}</time>
+    <span>·</span>
+    <span>{data.category}</span>
+  </div>
+  <p class="post-excerpt">{data.description}</p>
+  {data.tags.length > 0 && (
+    <div class="tag-list">
+      {data.tags.map(tag => (
+        <a href={`/tags/${encodeURIComponent(tag)}/`} class="tag">{tag}</a>
+      ))}
+    </div>
+  )}
+</article>

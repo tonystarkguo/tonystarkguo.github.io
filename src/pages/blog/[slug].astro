@@ -1,0 +1,98 @@
+---
+import BlogPostLayout from '@layouts/BlogPostLayout.astro';
+import TableOfContents from '@components/TableOfContents.astro';
+import PostCard from '@components/PostCard.astro';
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection('blog');
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { id, data } = post;
+const { Content, remarkPluginFrontmatter } = await render(post);
+
+const pubDate = data.pubDate.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const updatedDate = data.updatedDate
+  ? data.updatedDate.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })
+  : null;
+
+const headings = (remarkPluginFrontmatter as any)?.headings || [];
+
+// Related posts
+const allPosts = await getCollection('blog');
+const relatedPosts = allPosts
+  .filter(p => p.id !== id && !p.data.draft && p.data.tags.some(t => data.tags.includes(t)))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BlogPostLayout
+  title={data.title}
+  description={data.description}
+  keywords={data.tags}
+  type="article"
+  publishedTime={data.pubDate.toISOString()}
+  modifiedTime={data.updatedDate?.toISOString() || data.pubDate.toISOString()}
+  tags={data.tags}
+  image={data.image}
+>
+  <article class="container section">
+    <header class="post-header">
+      <h1>{data.title}</h1>
+      <div class="post-meta">
+        <time datetime={data.pubDate.toISOString()}>{pubDate}</time>
+        {updatedDate && <span>更新于 {updatedDate}</span>}
+        <span>·</span>
+        <span>{data.category}</span>
+      </div>
+      {data.tags.length > 0 && (
+        <div class="tag-list" style="margin-top: 0.75rem;">
+          {data.tags.map(tag => (
+            <a href={`/tags/${encodeURIComponent(tag)}/`} class="tag">{tag}</a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div style="display: flex; gap: 2rem; align-items: flex-start;">
+      <div class="prose" style="flex: 1; min-width: 0;">
+        <Content />
+      </div>
+      <div style="width: 220px; flex-shrink: 0;" class="hide-mobile">
+        <TableOfContents headings={headings} />
+      </div>
+    </div>
+
+    {relatedPosts.length > 0 && (
+      <section class="related-posts">
+        <h2>相关文章</h2>
+        <div class="post-list">
+          {relatedPosts.map(p => (
+            <PostCard post={p} />
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BlogPostLayout>
+
+<style>
+  @media (max-width: 768px) {
+    .hide-mobile { display: none !important; }
+  }
+</style>

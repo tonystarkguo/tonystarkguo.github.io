@@ -1,0 +1,21 @@
+---
+import BlogPostLayout from '@layouts/BlogPostLayout.astro';
+import PostCard from '@components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .filter(post => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BlogPostLayout title="全部文章" description="Tony 博客中的所有技术文章">
+  <section class="container section">
+    <h1 class="section-title">全部文章</h1>
+    <p style="color: var(--text-muted); margin-bottom: 2rem;">共 {posts.length} 篇文章</p>
+    <div class="post-list">
+      {posts.map(post => (
+        <PostCard post={post} />
+      ))}
+    </div>
+  </section>
+</BlogPostLayout>
